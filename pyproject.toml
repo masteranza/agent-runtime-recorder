@@ -1,0 +1,57 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agent-runtime-recorder"
+version = "0.1.0"
+description = "Framework-neutral tracing for agent workflows with OpenTelemetry, Langfuse, cost tracking, timelines, approvals, eval hooks, and failure classification."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "agent-runtime-recorder contributors" }]
+keywords = ["agents", "tracing", "opentelemetry", "langgraph", "langfuse", "openai", "pydantic-ai"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = []
+
+[project.optional-dependencies]
+otel = [
+  "opentelemetry-api>=1.25",
+  "opentelemetry-sdk>=1.25",
+  "opentelemetry-exporter-otlp>=1.25",
+]
+langfuse = ["langfuse>=3.0"]
+langgraph = ["langgraph>=0.2"]
+openai-agents = ["openai-agents>=0.2"]
+pydantic-ai = ["pydantic-ai>=0.1"]
+all = [
+  "opentelemetry-api>=1.25",
+  "opentelemetry-sdk>=1.25",
+  "opentelemetry-exporter-otlp>=1.25",
+  "langfuse>=3.0",
+  "langgraph>=0.2",
+  "openai-agents>=0.2",
+  "pydantic-ai>=0.1",
+]
+dev = ["pytest>=8.0", "pytest-asyncio>=0.23"]
+
+[project.urls]
+Homepage = "https://github.com/example/agent-runtime-recorder"
+Issues = "https://github.com/example/agent-runtime-recorder/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agent_runtime_recorder"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
